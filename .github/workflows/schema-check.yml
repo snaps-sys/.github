@@ -1,0 +1,16 @@
+name: schema check
+
+on:
+  workflow_call:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -d contracts ]; then
+            find contracts -name '*.json' -print -exec jq empty {} \;
+          else
+            echo "no contracts yet"
+          fi

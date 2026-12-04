@@ -1,0 +1,19 @@
+name: flutter test
+
+on:
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: |
+          if [ -d test ]; then
+            flutter test
+          else
+            echo "no tests yet"
+          fi
